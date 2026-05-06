@@ -1,0 +1,85 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 220 20% 97%;
+    --foreground: 220 25% 10%;
+    --card: 0 0% 100%;
+    --card-foreground: 220 25% 10%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 220 25% 10%;
+    --primary: 225 65% 28%;
+    --primary-foreground: 0 0% 98%;
+    --secondary: 220 14% 92%;
+    --secondary-foreground: 220 25% 20%;
+    --muted: 220 14% 94%;
+    --muted-foreground: 220 10% 50%;
+    --accent: 40 85% 52%;
+    --accent-foreground: 220 25% 10%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 220 14% 88%;
+    --input: 220 14% 88%;
+    --ring: 225 65% 28%;
+    --radius: 0.75rem;
+    --sidebar: 0 0% 100%;
+    --sidebar-foreground: 220 25% 10%;
+    --sidebar-accent: 225 65% 28%;
+    --sidebar-accent-foreground: 0 0% 98%;
+    --sidebar-border: 220 14% 88%;
+    --sidebar-ring: 225 65% 28%;
+    --sidebar-background: 0 0% 100%;
+
+    --font-inter: 'Inter', sans-serif;
+    --font-playfair: 'Playfair Display', serif;
+  }
+
+  .dark {
+    --background: 222 30% 8%;
+    --foreground: 220 20% 93%;
+    --card: 222 28% 11%;
+    --card-foreground: 220 20% 93%;
+    --popover: 222 28% 11%;
+    --popover-foreground: 220 20% 93%;
+    --primary: 225 70% 60%;
+    --primary-foreground: 222 30% 8%;
+    --secondary: 222 20% 16%;
+    --secondary-foreground: 220 20% 80%;
+    --muted: 222 20% 14%;
+    --muted-foreground: 220 10% 55%;
+    --accent: 40 90% 58%;
+    --accent-foreground: 222 30% 8%;
+    --destructive: 0 62.8% 40%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 222 20% 18%;
+    --input: 222 20% 18%;
+    --ring: 225 70% 60%;
+  }
+}
+
+@layer base {
+  * {
+    border-color: hsl(var(--border));
+  }
+  body {
+    @apply bg-background text-foreground font-inter;
+  }
+  h1, h2, h3 {
+    @apply font-playfair;
+  }
+}
+
+@layer utilities {
+  .font-inter { font-family: var(--font-inter); }
+  .font-playfair { font-family: var(--font-playfair); }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: hsl(var(--border)); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: hsl(var(--muted-foreground)); }

@@ -73,7 +73,7 @@ const categories = [ALL, "Data Dashboard", "Security", "Web System", "Systems An
 
 export default function Projects() {
   const [active, setActive] = useState(ALL);
-  const [expanded, setExpanded] = useState(null);
+  const [expanded, setExpanded] = useState(/** @type {number | null} */ (null));
 
   const filtered = active === ALL ? projects : projects.filter((p) => p.category === active);
 

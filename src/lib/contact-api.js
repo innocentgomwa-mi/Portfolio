@@ -17,5 +17,9 @@ export async function sendContactMessage({ name, email, subject, message }) {
     throw new Error(payload?.error || 'Failed to send contact message');
   }
 
+  if (payload?.warning) {
+    throw new Error(payload.warning);
+  }
+
   return payload;
 }

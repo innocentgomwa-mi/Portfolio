@@ -59,10 +59,10 @@ export default function Contact() {
         <motion.div {...fadeUp(0.1)} className="space-y-6">
           <h2 className="font-semibold text-xl mb-2">Let's connect</h2>
           {[
-            { icon: Mail, label: "Email", value: "alexsithole@email.com", href: "mailto:alexsithole@email.com" },
-            { icon: Github, label: "GitHub", value: "github.com/alexsithole", href: "https://github.com" },
-            { icon: Linkedin, label: "LinkedIn", value: "linkedin.com/in/alexsithole", href: "https://linkedin.com" },
-            { icon: Phone, label: "WhatsApp", value: "+27 72 000 0000", href: "https://wa.me/27720000000" },
+            { icon: Mail, label: "Email", value: "innocent10gomwa@gmail.com", href: "mailto:innocent10gomwa@gmail.com" },
+            { icon: Github, label: "GitHub", value: "github.com/innocent10gomwa", href: "https://github.com/innocent10gomwa" },
+            { icon: Linkedin, label: "LinkedIn", value: "linkedin.com/in/innocent10gomwa", href: "https://linkedin.com/in/innocent10gomwa" },
+            { icon: Phone, label: "WhatsApp", value: "+265 883 360 844", href: "https://wa.me/265883360844" },
           ].map((item, i) => (
             <a
               key={i}

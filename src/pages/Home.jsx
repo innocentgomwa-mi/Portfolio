@@ -37,7 +37,7 @@ export default function Home() {
             >
               Hi, I'm{" "}
               <span className="relative inline-block">
-                Alex Sithole
+                INNOCENT FRANK GOMWA
                 <span className="absolute -bottom-1 left-0 right-0 h-1 bg-accent rounded-full" />
               </span>
             </motion.h1>

@@ -1,3 +1,4 @@
+import 'dotenv/config';
 import express from 'express';
 import cors from 'cors';
 import nodemailer from 'nodemailer';
@@ -20,16 +21,15 @@ app.post('/api/contact', async (req, res) => {
   const toAddress = process.env.EMAIL_TO || process.env.SMTP_USER;
 
   if (!process.env.SMTP_HOST || !process.env.SMTP_USER || !process.env.SMTP_PASS || !toAddress) {
-    console.log('Contact request received (SMTP not configured):', {
+    console.log('Contact request received but SMTP is not configured. Contact request details:', {
       name,
       email,
       subject: mailSubject,
       message,
     });
 
-    return res.json({
-      ok: true,
-      warning: 'SMTP is not configured. The contact request was logged on the server console.',
+    return res.status(500).json({
+      error: 'SMTP is not configured. The contact message was not sent.',
     });
   }
 

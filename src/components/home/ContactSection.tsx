@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, type ChangeEvent, type FormEvent } from "react";
 import { motion } from "framer-motion";
 import { Mail, Github, Linkedin, Phone, Send, CheckCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -8,24 +8,33 @@ import { Label } from "@/components/ui/label";
 import { sendContactMessage } from "@/lib/contact-api";
 
 const links = [
-  { icon: Mail, label: "Email", value: "alexsithole@email.com", href: "mailto:alexsithole@email.com" },
-  { icon: Github, label: "GitHub", value: "github.com/alexsithole", href: "https://github.com" },
-  { icon: Linkedin, label: "LinkedIn", value: "linkedin.com/in/alexsithole", href: "https://linkedin.com" },
-  { icon: Phone, label: "WhatsApp", value: "+27 72 000 0000", href: "https://wa.me/27720000000" },
+  { icon: Mail, label: "Email", value: "innocent10gomwa@email.com", href: "mailto:innocent10gomwa@email.com" },
+  { icon: Github, label: "GitHub", value: "github.com/innocent10gomwa", href: "https://github.com/innocent10gomwa" },
+  { icon: Linkedin, label: "LinkedIn", value: "linkedin.com/in/innocent10gomwa", href: "https://linkedin.com/in/innocent10gomwa" },
+  { icon: Phone, label: "WhatsApp", value: "+265 883 360 844", href: "https://wa.me/265883360844" },
 ];
 
-/** @typedef {{ name: string; email: string; subject: string; message: string }} ContactForm */
+type ContactForm = {
+  name: string;
+  email: string;
+  subject: string;
+  message: string;
+};
+
+const initialForm: ContactForm = {
+  name: "",
+  email: "",
+  subject: "",
+  message: "",
+};
 
 export default function ContactSection() {
-  const [form, setForm] = useState(
-    /** @type {ContactForm} */ ({ name: "", email: "", subject: "", message: "" })
-  );
+  const [form, setForm] = useState<ContactForm>(initialForm);
   const [sent, setSent] = useState(false);
   const [loading, setLoading] = useState(false);
-  const [error, setError] = useState(null);
+  const [error, setError] = useState<string | null>(null);
 
-  /** @param {import("react").FormEvent<HTMLFormElement>} e */
-  const handleSubmit = async (e) => {
+  const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setLoading(true);
     setError(null);
@@ -33,16 +42,19 @@ export default function ContactSection() {
     try {
       await sendContactMessage(form);
       setSent(true);
-      setForm({ name: "", email: "", subject: "", message: "" });
-    } catch (sendError) {
-      setError(sendError?.message || "Unable to send message. Please try again later.");
+      setForm({ ...initialForm });
+    } catch (sendError: unknown) {
+      setError(
+        typeof sendError === "object" && sendError !== null && "message" in sendError
+          ? (sendError as { message: string }).message
+          : "Unable to send message. Please try again later."
+      );
     } finally {
       setLoading(false);
     }
   };
 
-  /** @param {import("react").ChangeEvent<HTMLInputElement | HTMLTextAreaElement>} e */
-  const handleInputChange = (e) => {
+  const handleInputChange = (e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     setForm({ ...form, [e.target.name]: e.target.value });
   };
 

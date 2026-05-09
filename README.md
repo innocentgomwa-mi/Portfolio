@@ -2,6 +2,22 @@
 
 This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
 
+## Contact form SMTP setup
+
+The contact form sends email through the local Express API in `server.js`. To enable delivery, create a `.env` file from `.env.example` and set real SMTP values. Then start the backend server with:
+
+```bash
+npm run dev:server
+```
+
+Make sure the frontend is running separately with:
+
+```bash
+npm run dev
+```
+
+Currently the example uses `EMAIL_TO=innocent10gomwa@gmail.com`.
+
 Currently, two official plugins are available:
 
 - [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)

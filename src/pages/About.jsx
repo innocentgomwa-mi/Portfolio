@@ -78,20 +78,20 @@ export default function About() {
             {
               year: "2024–2026",
               title: "BSc Information Systems — Final Year",
-              place: "University of Technology",
+              place: "University of Malawi(UNIMA)",
               desc: "Specialization in Data Systems & Business Intelligence. Dean's Merit List.",
             },
             {
-              year: "2022–2024",
+              year: "2020–2024",
               title: "BSc Information Systems — Years 1 & 2",
-              place: "University of Technology",
+              place: "University of Malawi(UNIMA)",
               desc: "Core modules: Programming, Database Management, Systems Analysis, Networking.",
             },
             {
-              year: "2021",
-              title: "National Senior Certificate",
-              place: "Westville High School",
-              desc: "Mathematics, Physical Science, Information Technology — Distinction.",
+              year: "2019",
+              title: "Malawi School Certificate of Education (MSCE)",
+              place: "PIUS XLL MINOR SEMINARY",
+              desc: "Mathematics, Biology, Bible knowledge — Distinction.",
             },
           ].map((item, i) => (
             <div key={i} className="relative">
